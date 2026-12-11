@@ -6,7 +6,7 @@ The game needs planning over many turns, dice luck, and hidden cards. That makes
 
 ## Status
 
-Early. Docs only, no engine yet. Contributor rules and the plan are in [AGENTS.md](AGENTS.md).
+Early. The `rules-v1` engine, the random baseline, and the match arena exist. Language-model players do not exist yet. Contributor rules and the plan are in [AGENTS.md](AGENTS.md).
 
 ## Design
 
@@ -25,18 +25,25 @@ Follows the [tinygrad](https://github.com/tinygrad/tinygrad) approach: small, re
 
 Full spec: [docs/rules.md](docs/rules.md). Player contract (what a model sees and replies): [docs/players.md](docs/players.md). Match config, determinism, and logs: [docs/arena.md](docs/arena.md).
 
-## Layout (planned)
+## Layout
 
-- `war/`: engine.
-- `players/`: player interface and implementations (random, scripted, language models).
-- `arena/`: match runner, seeds, logs, tournaments.
+- `war/`: engine (`world.py` map data, `engine.py` rules). Exists.
+- `players/`: view of a seat, random bot. Exists. Scripted and language-model players are planned.
+- `arena/`: match runner, replay, JSON Lines logs. Exists. Tournaments are planned.
 - `docs/`: specs. Rules, player contract, arena.
 - `test/`: tests, mirroring the package layout.
-- `examples/`: small runnable scripts.
+- `examples/`: small runnable scripts. Includes the baseline experiment.
 
 ## Development
 
-No commands yet. Testing and workflow rules are in [AGENTS.md](AGENTS.md).
+```
+pip install -e ".[dev]"
+pytest
+ruff check .
+PYTHONPATH=. python3 examples/experiment.py --games 200
+```
+
+Testing and workflow rules are in [AGENTS.md](AGENTS.md).
 
 ## Contributing
 

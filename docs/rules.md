@@ -83,3 +83,17 @@ The engine must keep these true. Fuzzing checks them (see AGENTS.md).
 - Armies change only by placement, card bonus, combat losses, occupy, and fortify.
 - Every card is in exactly one place: deck, discard, or one seat's hand.
 - The game terminates: it ends by elimination or by the turn cap.
+
+## Engine clarifications
+
+These settle points the rules leave open. They are part of rules-v1: the engine follows them, and tests check them.
+
+- **Trade window.** A seat may trade only at the start of reinforce, before its first placement. The first `place` closes the window. A seat holding 5 or more cards cannot place until it has traded down to 4.
+- **Card types.** A territory's card type is `CARD_TYPES[index % 3]`, where index is its position in map order. Infantry, cavalry, artillery.
+- **Wild cards.** A wild belongs to no territory, so it adds no card bonus.
+- **Trade count.** The value comes from the 1-based number of trades made in the whole game.
+- **Conquest.** A conquered territory holds 0 armies until occupy moves armies in. The "at least 1 army" invariant applies once the occupy step is done.
+- **Elimination of the last rival.** The game ends at once. A pending occupy is dropped.
+- **Empty deck.** If the deck and the discard are both empty, no card is drawn.
+- **Turn cap.** The end of the 400th seat-turn triggers the ranking.
+- **Dice order.** The attacker rolls first, then the defender.
