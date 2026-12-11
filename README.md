@@ -10,7 +10,7 @@ Early. Docs only, no engine yet. Contributor rules and the plan are in [AGENTS.m
 
 ## Design
 
-Follows the [tinygrad](https://github.com/tinygrad/tinygrad) approach: small, readable, hackable code with few dependencies.
+Follows the [tinygrad](https://github.com/tinygrad/tinygrad) approach: small, readable, hackable code.
 
 - **Engine.** Pure rules: `(state, action) -> state`. No I/O. Randomness only from a seeded RNG passed in.
 - **Players.** Each player gets a view of the game (board, public information, its own cards) and the list of legal actions. It returns one action.

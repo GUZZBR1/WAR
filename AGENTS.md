@@ -26,7 +26,7 @@ This project follows tinygrad's approach. In priority order:
 2. **Nothing hidden.** No metaclasses, implicit registries, or decorators that change behavior silently. A reader must be able to trace any game step by reading the code.
 3. **Functional core.** Rules are pure functions: `(state, action) -> state`. Keep mutable state only where it must exist, such as the match runner.
 4. **No abstraction without two real uses.** A function beats a class. A class beats a framework. No base classes "for flexibility".
-5. **Few dependencies.** `war/` uses the standard library only. Model provider SDKs live in adapters outside the core.
+5. **Dependencies are a decision, not a default.** Add one when it removes more complexity than it adds, and justify it in the PR description. Model provider SDKs live in adapters outside the core.
 6. **Tests with every change.** Each feature and bug fix comes with a regression test. Tests check behavior, not incidental details, so harmless refactors do not break them.
 7. **Refactors keep behavior.** Golden replays (see Testing) must stay identical. Title such PRs `[refactor]`.
 8. **Benchmark speed claims.** Simplicity beats a small speedup unless a benchmark shows the gain is worth the complexity.
@@ -84,7 +84,6 @@ For bugs: write the failing regression test first, then the fix.
 
 ## Do not
 
-- Add dependencies to `war/`.
 - Add config systems, plugin registries, or abstract base classes.
 - Let the engine call a model or do any I/O.
 - Change a rule to make a failing test pass before checking the rule spec.
