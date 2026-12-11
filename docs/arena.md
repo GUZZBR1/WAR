@@ -2,6 +2,8 @@
 
 The arena runs matches and tournaments. It logs everything needed to reproduce a game.
 
+**Status.** Built: match loop with random players, the JSON Lines log below (header, action, end), replay from the log with the `state_hash` check, and `dice` on attack records. Planned: model players, retries and timeouts (`max_retries`, `call_timeout_s`, fallback), the `attempts`/`fallback` fields' real use, metrics, tournaments, and seat rotation.
+
 ## Match config
 
 - `players`: 4 entries. Each is `{name, kind}`, where `kind` is `random` or a model id.
@@ -26,7 +28,7 @@ Each random stream is derived from the seed: the engine stream (setup, dice, dec
 JSON Lines: one JSON object per line.
 
 1. **Header**: `type: "header"`, `rules`, `seed`, `seats`, and each player's name, kind, and model id.
-2. **Decision**: `type: "action"`, `turn`, `seat`, `action`, `attempts`, `fallback`. Also `raw` (model reply text, for model players), and `dice` (for attacks).
+2. **Decision**: `type: "action"`, `turn`, `seat`, `action`, `attempts`, `fallback`. `dice` is `[attacker dice, defender dice]` on attacks. `raw` (model reply text) is planned, for model players.
 3. **End**: `type: "end"`, `winner` (seat or null), `reason` (`elimination`, `turn_cap`, or `draw`), `turns`, `state_hash`.
 
 `state_hash` is the SHA-256 of the final state in canonical JSON (sorted keys).
